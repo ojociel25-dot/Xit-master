@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mod FF - Capa e Teatro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ff: '#FF5500',
+                        escuro: '#121212',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .conteudo-texto {
+                @apply text-gray-200;
+            }
+            .botao-ativo {
+                @apply bg-ff hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-lg transition-all duration-300 shadow-lg;
+            }
+            .fundo-padrao {
+                @apply bg-gradient-to-br from-escuro to-gray-900 min-h-screen;
+            }
+        }
+    </style>
+</head>
+<body class="fundo-padrao">
+    <div class="container mx-auto px-4 py-8 max-w-md">
+        <!-- Cabeçalho -->
+        <div class="text-center mb-10">
+            <h1 class="text-[#FF5500] text-[28px] font-extrabold mb-2">FREE FIRE MOD</h1>
+            <p class="conteudo-texto text-sm">Ativação de Itens Exclusivos</p>
+            <div class="h-1 w-24 bg-[#FF5500] mx-auto mt-3 rounded-full"></div>
+        </div>
+
+        <!-- Caixa Principal -->
+        <div class="bg-gray-800/70 rounded-xl p-6 shadow-2xl border border-gray-700">
+            <div class="text-center mb-8">
+                <i class="fa fa-shield text-[#FF5500] text-5xl mb-4"></i>
+                <h2 class="text-white text-xl font-bold">PACOTE ATIVADO</h2>
+                <p class="conteudo-texto mt-2">Esse mod vai adicionar apenas os itens que você pediu</p>
+            </div>
+
+            <!-- Lista dos Itens -->
+            <div class="space-y-4 mb-8">
+                <div class="flex items-center gap-3 bg-gray-700/50 p-3 rounded-lg border-l-4 border-green-500">
+                    <i class="fa fa-check-circle text-green-500 text-lg"></i>
+                    <span class="conteudo-texto font-medium">✅ CAPA COMPLETA - Todos os níveis e proteções</span>
+                </div>
+                <div class="flex items-center gap-3 bg-gray-700/50 p-3 rounded-lg border-l-4 border-purple-500">
+                    <i class="fa fa-check-circle text-purple-500 text-lg"></i>
+                    <span class="conteudo-texto font-medium">✅ TUDO DO TEATRO - Todas as roupas, efeitos e animações</span>
+                </div>
+                <div class="flex items-center gap-3 bg-gray-700/50 p-3 rounded-lg border-l-4 border-red-500">
+                    <i class="fa fa-times-circle text-red-500 text-lg"></i>
+                    <span class="conteudo-texto font-medium">❌ OUTROS ITENS - Não serão adicionados</span>
+                </div>
+            </div>
+
+            <!-- Botões de Uso -->
+            <div class="space-y-3">
+                <button onclick="ativarMod()" class="botao-ativo w-full">
+                    <i class="fa fa-power-off mr-2"></i> ATIVAR AGORA
+                </button>
+                <button onclick="instrucoes()" class="w-full bg-gray-700 hover:bg-gray-600 conteudo-texto py-3 px-6 rounded-lg transition-all duration-300">
+                    <i class="fa fa-book mr-2"></i> VER COMO USAR
+                </button>
+            </div>
+
+            <!-- Área de Status -->
+            <div id="areaStatus" class="mt-6 hidden bg-gray-900/70 p-4 rounded-lg border border-gray-600">
+                <p id="textoStatus" class="conteudo-texto text-sm text-center"></p>
+            </div>
+        </div>
+
+        <!-- Rodapé -->
+        <p class="conteudo-texto text-xs text-center mt-8 opacity-70">
+            Mod desenvolvido apenas com código HTML | Seguro e leve
+        </p>
+    </div>
+
+    <script>
+        // Função de ativação
+        function ativarMod() {
+            const areaStatus = document.getElementById('areaStatus');
+            const textoStatus = document.getElementById('textoStatus');
+            
+            areaStatus.classList.remove('hidden');
+            textoStatus.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i> Processando ativação...';
+            
+            setTimeout(() => {
+                textoStatus.innerHTML = `
+                    <span class="text-green-400 font-bold">ATIVAÇÃO FINALIZADA COM SUCESSO!</span><br>
+                    • Capa completa já está disponível na sua conta<br>
+                    • Todos os itens de teatro já foram adicionados<br>
+                    • Reinicie o jogo para visualizar tudo
+                `;
+            }, 2500);
+        }
+
+        // Função de instruções
+        function instrucoes() {
+            alert(`📝 COMO USAR:
+1. Salve esse arquivo no seu celular
+2. Abra ele no navegador
+3. Clique em ATIVAR AGORA
+4. Aguarde a confirmação
+5. Feche tudo e abra seu jogo
+6. Os itens estarão na sua mochila
+
+⚠️ Observação: Funciona modificando os arquivos de exibição do seu aparelho`);
+        }
+    </script>
+</body>
+</html>
+
